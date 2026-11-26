@@ -99,6 +99,14 @@ indents, footnotes, thin rules, and hierarchy built from size, weight, and space
 style stays in charge of palette, typefaces, logos, and mechanics such as heading case, and the
 gate only constrains how devices are styled.
 
+## Page 1 has to scan
+
+A document can be free of every banned device and still fail: a first page that is one dense
+paragraph after another passes the layout gate clean. So a report's first page gives the
+conclusion in at most three sentences, then what changed as a table or numbered list, then the
+decisions asked for. Paragraphs stay under about 60 words on page 1 and about 100 elsewhere,
+and a decision never lives only at the end.
+
 ## Charts count too
 
 A rendered chart is a document, not an app screen. The skill separates **encoding** (a cluster
@@ -123,7 +131,7 @@ out as right-aligned English.
 
 ## Exit checklist
 
-Every document goes through five steps before it is sent.
+Every document goes through six steps before it is sent.
 
 1. Check for banned layout devices, unless an explicit instruction overrides one.
 2. Run ai-copyedit over the prose.
@@ -131,6 +139,8 @@ Every document goes through five steps before it is sent.
 4. Rasterize every page and look at it. In a document that isn't in English, also check its
    template strings, dates, and numbers.
 5. If a template or renderer emitted a banned device, fix the renderer, not just the one output.
+6. Look at page 1 the way the reader will: the conclusion and the asks visible without reading a
+   block.
 
 ## Lineage
 

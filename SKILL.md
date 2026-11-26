@@ -10,7 +10,7 @@ description: >
   prose tells, and the exit checklist runs both.
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Document design: the paper gate
@@ -60,6 +60,27 @@ Your organization's house style stays sovereign where defined: this gate constra
 are styled, never WHAT your palette, typefaces, or logo lockups are. The same holds for
 ai-copyedit: a written house style decides mechanics such as heading case, quote marks, and
 spelling.
+
+## Page 1 has to scan
+
+The banned list stops AI tells. It does not stop a wall of text, and a wall of text passes it
+clean. Bans 3 and 8 push toward prose; they never license burying the point in it.
+
+For any report, memo, brief, or update that a decision-maker reads:
+
+1. Page 1 answers three things in this order: the conclusion in at most three sentences; what
+   changed or what the situation is, as a table or a short numbered list when it is three or
+   more parallel items; and the decisions or asks, as a numbered list. Detail, evidence, and
+   chronology come after.
+2. No paragraph runs past about 60 words on page 1 or about 100 words anywhere else. Over the
+   cap, split it, move the detail into a table that already holds it, or cut it.
+3. If the reader must decide something, the decision is on page 1. A later section may restate
+   it but is never its only home.
+4. Detail lives in one place at full length. If a table carries it, the prose points to it in
+   one line.
+
+A table of parallel facts and a plain numbered list are encoding, not tells. The bold-label list
+item (ban 3) and a heading over every two sentences (ban 8) stay banned.
 
 ## Charts and diagrams are in scope
 
@@ -143,7 +164,7 @@ These are the layout-side signs, and ai-copyedit covers the prose side.
   overflows boxes, table cells, and diagram labels sized for it. Arabic and Hebrew need a mirrored
   right-to-left layout, not right-aligned English.
 
-## Exit checklist (all five, every time)
+## Exit checklist (all six, every time)
 
 1. Layout: zero banned devices above (or an explicit instruction overriding one).
 2. Prose: run the [ai-copyedit](https://github.com/WolfurX/ai-copyedit) skill over the text (AI
@@ -157,3 +178,6 @@ These are the layout-side signs, and ai-copyedit covers the prose side.
    date, and number against the document's language. A plausible file that is broken on page 4
    is worse than no deliverable.
 5. If a template or renderer emitted a banned device, fix the RENDERER, not the one output.
+6. Scan: page 1 passes "Page 1 has to scan" above, and no paragraph runs past the cap. Look at
+   page 1 the way the reader will, often on a phone: the conclusion and the asks should be
+   visible without reading a block.

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0 (2026-11-27)
+
+- New section, Page 1 has to scan. A report's first page gives the conclusion, what changed, and
+  the decisions asked for, in that order, with a cap on paragraph length. The banned list alone
+  let a wall of text pass as clean.
+- The exit checklist gains a sixth step that looks at page 1 the way the reader will.
+
 ## 1.1.0 (2026-11-17)
 
 - New section, Pick the form before drawing. It maps what a figure has to show to the name of
