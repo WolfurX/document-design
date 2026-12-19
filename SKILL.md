@@ -10,7 +10,7 @@ description: >
   prose tells, and the exit checklist runs both.
 license: MIT
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Document design: the paper gate
@@ -137,6 +137,42 @@ its result. An invented layer name such as "orchestration layer" is ai-copyedit'
 concept label drawn in a box. A tool with no logo on hand is its name in text, not a letter in
 a circle.
 
+## Connectors in a diagram
+
+SVG paints in document order, so a later element covers an earlier one. Draw zones first, then
+connectors, then labels with their masks, then nodes: lines sit behind the boxes and end at
+their edges. A node with a translucent tint gets an opaque paper-colored rect under it, or the
+line shows through.
+
+1. Between nodes that share neither x nor y, route a connector as right-angle elbows with
+   rounded bends (radius 8px, 6px in tight layouts). A straight line joins two ends on one axis
+   only; a diagonal reads as a sketch.
+2. A connector leaves and enters a box perpendicular to the edge, at a port at least 8px from a
+   corner. A horizontal run that starts on a top or bottom edge rides the border behind the fill
+   and looks like it comes out of the corner.
+3. Each connector on one edge gets its own port, 12px or more from the next (8px on an edge
+   under 48px); for N connectors on an edge of length L, port k sits at L * k / (N + 1). Routes
+   that run side by side stay 12px or more apart along their whole length, so each can be
+   traced. Where two routes cross once, the less important one gets a small hop. Routes that
+   keep wanting to stack mean two nodes sit too close or the diagram holds too much: move them
+   apart, or split it into an overview and a detail.
+4. A connector does not pass behind a box that is not one of its ends; reroute around it, since
+   a line behind a box reads as attached to it. The one exception is a cross-cutting bar (a
+   shared layer, a footer service) that no orthogonal route can get around: then the connector
+   is dashed, its label sits on the visible part near the source, and the arrowhead lands only
+   on the true destination. When in doubt, reroute. If the diagram also uses dashes for
+   optional or async flows, the legend says which is which.
+5. An arrow label sits on an opaque mask in the paper color, with a visible 6 to 10px gap
+   between the mask's edge and the stroke (beside a vertical segment, never as vertical text),
+   never on the line. The mask keeps the line from
+   showing through the text; the gap keeps the line traceable.
+6. A label mask must not reach into a node drawn after it: the node's fill covers it and the
+   label shows as a fragment on the node's border. Put the label on a stretch of the connector
+   in open canvas. A mask wholly inside a node (a badge) or over a zone is fine.
+
+The label gap, bend radii, the spacing of parallel runs and text fit are checked by eye, on the
+rasterized diagram (exit step 4).
+
 ## Word/DOCX structural rules (recipients edit these files)
 
 - Real Word heading styles (the navigation pane must work), real tables, real lists.
@@ -176,7 +212,8 @@ These are the layout-side signs, and ai-copyedit covers the prose side.
 4. Verification: convert every DOCX/PDF and rasterize EVERY page, then actually look at each
    one before sending. In a document that isn't in English, also check every template string,
    date, and number against the document's language. A plausible file that is broken on page 4
-   is worse than no deliverable.
+   is worse than no deliverable. A diagram is also checked against "Connectors in a diagram"
+   above.
 5. If a template or renderer emitted a banned device, fix the RENDERER, not the one output.
 6. Scan: page 1 passes "Page 1 has to scan" above, and no paragraph runs past the cap. Look at
    page 1 the way the reader will, often on a phone: the conclusion and the asks should be

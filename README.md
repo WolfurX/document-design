@@ -115,6 +115,9 @@ every card in a tier, drop shadows, counts rendered as filled pills) and cuts on
 Watch inherited renderers in particular. A chart drawn before you adopted a layout gate carries
 its tells forward every time you evolve it.
 
+Connectors get rules of their own: right-angle routes, ports spaced along a box's edge, no
+line behind a box it does not connect, and arrow labels on a mask beside the line.
+
 The skill also has you pick the form before drawing. It maps what a figure has to show to the
 name of the form that shows it, from logic tree to swimlane diagram to treemap, because a form
 asked for by name comes out right where "make a diagram" comes out as a default. A few defaults
@@ -148,8 +151,9 @@ The form names follow the diagram pack in
 [showheyohtaki/motion-prompt](https://github.com/showheyohtaki/motion-prompt) (Shohei Ohtaki).
 The chart defaults are adapted from [Nutlope/hallmark](https://github.com/Nutlope/hallmark), and
 the rules for when to draw a diagram and how to label it from
-[Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill). All three are MIT-licensed, and
-the material is rewritten in this skill's own words.
+[Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill). The connector rules are adapted
+from [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) (Cathryn
+Lavery). All four are MIT-licensed, and the material is rewritten in this skill's own words.
 
 ## License
 

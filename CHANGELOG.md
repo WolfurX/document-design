@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.0 (2026-12-19)
+
+- New section, Connectors in a diagram: draw order, right-angle routes with rounded bends,
+  perpendicular ports spaced along an edge, no line behind a box that is not one of its ends,
+  and arrow labels on an opaque mask with a gap. Adapted from cathrynlavery/diagram-design.
+- Exit step 4 checks a diagram against those rules.
+
 ## 1.2.0 (2026-11-27)
 
 - New section, Page 1 has to scan. A report's first page gives the conclusion, what changed, and
